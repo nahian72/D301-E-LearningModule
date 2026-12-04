@@ -1,68 +1,2267 @@
-  <div class="callout warning"><strong>Practice prompt:</strong> Take two minutes to write or think of one sentence that reflects both the content and feeling in a fictional statement such as, “I am excited about the new opportunity, but I am nervous about failing.”</div>
-  <div class="footer-nav"><button class="btn secondary" data-prev="welcome">← Welcome</button><button class="btn" data-next="empathy">Continue to empathy →</button></div>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foundations of Counseling Communication</title>
+
+<style>
+:root {
+    --navy: #16324f;
+    --teal: #167d8d;
+    --light: #e9f5f6;
+    --background: #f3f6f9;
+    --text: #243447;
+    --border: #dbe3ea;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 24px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+header h2 {
+    color: white;
+    margin: 0;
+}
+
+header p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.progress-container {
+    width: 250px;
+    max-width: 100%;
+}
+
+.progress-track {
+    background: #476078;
+    height: 10px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background: #63d4c9;
+    transition: width 0.3s;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 24px;
+    max-width: 1300px;
+    margin: auto;
+    padding: 25px;
+    align-items: start;
+}
+
+.sidebar {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    position: sticky;
+    top: 20px;
+}
+
+.sidebar h3 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #607184;
+}
+
+.nav-button {
+    display: block;
+    width: 100%;
+    border: none;
+    background: white;
+    padding: 13px;
+    margin: 5px 0;
+    text-align: left;
+    border-radius: 8px;
+    color: var(--navy);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.nav-button:hover,
+.nav-button.active {
+    background: var(--light);
+    color: var(--teal);
+    font-weight: bold;
+}
+
+.sidebar-note {
+    font-size: 13px;
+    color: #607184;
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+    margin-top: 20px;
+}
+
+main {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 25px rgba(22,50,79,0.06);
+    min-height: 700px;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+h1, h2, h3 {
+    color: var(--navy);
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: 38px;
+}
+
+.eyebrow {
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #16324f, #167d8d);
+    color: white;
+    padding: 35px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    color: white;
+}
+
+.hero .eyebrow {
+    color: #b5e8e7;
+}
+
+.hero svg {
+    display: block;
+    width: 230px;
+    max-width: 100%;
+    margin: 20px auto;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    background: white;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.skill-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.callout {
+    background: var(--light);
+    border-left: 5px solid var(--teal);
+    padding: 18px;
+    margin: 20px 0;
+    border-radius: 0 10px 10px 0;
+}
+
+.warning {
+    background: #fff8e9;
+    border-left-color: #e5a93d;
+}
+
+.scenario {
+    background: #f3f6f9;
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.quote {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.activity {
+    background: #f8fcfc;
+    border: 1px solid #b9d9de;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 25px 0;
+}
+
+.activity-label {
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.choice {
+    display: block;
+    width: 100%;
+    background: white;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 14px;
+    border-radius: 8px;
+    margin: 10px 0;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.choice:hover {
+    background: var(--light);
+    border-color: var(--teal);
+}
+
+.choice.selected {
+    background: var(--light);
+    border: 2px solid var(--teal);
+}
+
+.feedback {
+    display: none;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+.correct {
+    display: block;
+    background: #e7f5eb;
+    color: #21683d;
+    border: 1px solid #b8dfc4;
+}
+
+.incorrect {
+    display: block;
+    background: #fff3e5;
+    color: #875019;
+    border: 1px solid #e9c89f;
+}
+
+.button {
+    background: var(--teal);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #126674;
+}
+
+.secondary {
+    background: #e9eff4;
+    color: var(--navy);
+}
+
+.secondary:hover {
+    background: #dbe3ea;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 35px;
+    padding-top: 20px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 120px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px;
+    font: inherit;
+    resize: vertical;
+}
+
+.quiz-question {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.quiz-question label {
+    display: block;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.quiz-question label:hover {
+    background: var(--light);
+}
+
+#quizResult {
+    margin: 20px 0;
+    padding: 20px;
+    background: var(--light);
+    border-radius: 10px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #e5a93d;
+    outline-offset: 3px;
+}
+
+footer {
+    text-align: center;
+    color: #607184;
+    padding: 25px;
+    font-size: 13px;
+}
+
+@media (max-width: 800px) {
+    .layout {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    .sidebar {
+        position: static;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
+
+@media print {
+    header, .sidebar, footer, .navigation, .button {
+        display: none !important;
+    }
+
+    .layout {
+        display: block;
+        padding: 0;
+    }
+
+    main {
+        border: none;
+        box-shadow: none;
+    }
+
+    .section {
+        display: none !important;
+    }
+
+    #reflection {
+        display: block !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h2>COMMUNICATION LAB</h2>
+        <p>Foundations of Counseling Communication</p>
+    </div>
+
+    <div class="progress-container">
+        <span id="progressText" aria-live="polite">
+            0% explored
+        </span>
+        <div class="progress-track">
+            <div id="progressBar"></div>
+        </div>
+    </div>
+</header>
+
+<div class="layout">
+
+<!-- LEARNING PATHWAY SIDEBAR -->
+
+<aside class="sidebar">
+
+    <h3>Learning Pathway</h3>
+
+    <nav aria-label="Learning pathway">
+
+        <button class="nav-button active"
+            onclick="showSection(0)">
+            0. Welcome
+        </button>
+
+        <button class="nav-button"
+            onclick="showSection(1)">
+            1. Active Listening
+        </button>
+
+        <button class="nav-button"
+            onclick="showSection(2)">
+            2. Demonstrating Empathy
+        </button>
+
+        <button class="nav-button"
+            onclick="showSection(3)">
+            3. Open-Ended Questions
+        </button>
+
+        <button class="nav-button"
+            onclick="showSection(4)">
+            4. Supportive Responses
+        </button>
+
+        <button class="nav-button"
+            onclick="showSection(5)">
+            5. Branching Practice
+        </button>
+
+        <button class="nav-button"
+            onclick="showSection(6)">
+            6. Final Assessment
+        </button>
+
+        <button class="nav-button"
+            onclick="showSection(7)">
+            7. Reflection & Completion
+        </button>
+
+    </nav>
+
+    <div class="sidebar-note">
+        Work at your own pace. Complete each lesson,
+        practice the communication skills, and review
+        your feedback before continuing.
+    </div>
+
+</aside>
+
+<main>
+
+<!-- ================================= -->
+<!-- SECTION 0: WELCOME                -->
+<!-- ================================= -->
+
+<section class="section active" id="section0">
+
+    <div class="hero">
+
+        <div class="eyebrow">
+            Self-Paced E-Learning Module
+        </div>
+
+        <h1>Foundations of Counseling Communication</h1>
+
+        <p>
+            Practice communication skills that help
+            people feel heard, understood, and supported.
+        </p>
+
+        <svg viewBox="0 0 300 170"
+             role="img"
+             aria-label="Two people having a supportive conversation">
+
+            <circle cx="150" cy="85" r="80"
+                    fill="white" opacity="0.1"/>
+
+            <circle cx="85" cy="60" r="27"
+                    fill="#f1c7a5"/>
+
+            <path d="M35 150 Q40 95 85 95 Q130 95 135 150"
+                  fill="#8fd0d4"/>
+
+            <circle cx="215" cy="60" r="27"
+                    fill="#d99f78"/>
+
+            <path d="M165 150 Q170 95 215 95 Q260 95 265 150"
+                  fill="#e8bd72"/>
+
+            <rect x="115" y="15" width="70" height="45"
+                  rx="15" fill="white"/>
+
+            <path d="M135 55 L130 75 L155 55"
+                  fill="white"/>
+
+            <circle cx="133" cy="37" r="4"
+                    fill="#167d8d"/>
+
+            <circle cx="150" cy="37" r="4"
+                    fill="#167d8d"/>
+
+            <circle cx="167" cy="37" r="4"
+                    fill="#167d8d"/>
+
+        </svg>
+
+        <p style="text-align:center">
+            Listen • Understand • Respond
+        </p>
+
+    </div>
+
+    <h2>Welcome to the Module</h2>
+
+    <p>
+        Effective counseling communication involves
+        understanding another person's perspective,
+        listening carefully, and responding respectfully.
+        This module provides adult learners with
+        opportunities to develop foundational counseling
+        communication skills through realistic fictional
+        scenarios and interactive activities.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="skill-icon">🎯</div>
+            <h3>Learning Goal</h3>
+            <p>
+                Apply foundational counseling communication
+                skills when responding to realistic
+                interpersonal situations.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="skill-icon">⏱️</div>
+            <h3>Estimated Duration</h3>
+            <p>
+                Approximately 65–70 minutes, including
+                reading, practice, assessments, and reflection.
+            </p>
+        </div>
+
+    </div>
+
+    <h3>Learning Objectives</h3>
+
+    <p>By the end of this module, learners will be able to:</p>
+
+    <ul>
+        <li>Identify behaviors that demonstrate active listening.</li>
+        <li>Select responses that demonstrate empathy.</li>
+        <li>Distinguish open-ended questions from closed and leading questions.</li>
+        <li>Choose appropriate supportive responses in fictional scenarios.</li>
+    </ul>
+
+    <h3>How to Complete This Module</h3>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>1. Learn</h3>
+            <p>Review each instructional lesson and its examples.</p>
+        </div>
+
+        <div class="card">
+            <h3>2. Practice</h3>
+            <p>Complete interactive activities and review feedback.</p>
+        </div>
+
+        <div class="card">
+            <h3>3. Apply</h3>
+            <p>Use your skills in realistic counseling scenarios.</p>
+        </div>
+
+        <div class="card">
+            <h3>4. Assess</h3>
+            <p>Complete the final assessment and reflection.</p>
+        </div>
+
+    </div>
+
+    <div class="callout warning">
+        <strong>Important:</strong>
+        This module provides introductory educational
+        practice. It does not qualify learners to provide
+        professional counseling or replace supervised
+        professional training.
+    </div>
+
+    <div class="navigation">
+        <span></span>
+        <button class="button" onclick="showSection(1)">
+            Begin Lesson 1 →
+        </button>
+    </div>
+
 </section>
 
-<section class="section" id="empathy">
-  <div class="eyebrow">Lesson 2 · Suggested time: 10 minutes</div><h2>Demonstrating empathy</h2>
-  <p>Empathy involves making an effort to understand another person's perspective and acknowledging the feelings they communicate. An empathic response does not require agreeing with every belief or claiming to know exactly how someone feels. It communicates that the person's experience is being taken seriously.</p>
-  <div class="grid2">
-    <div class="card"><div class="skill-icon">💬</div><h3>Acknowledge</h3><p>Name or recognize the emotion tentatively: “That sounds frustrating.”</p></div>
-    <div class="card"><div class="skill-icon">🌱</div><h3>Stay curious</h3><p>Invite the person to explain more rather than assuming you know the full story.</p></div>
-  </div>
-  <h3>Empathic language examples</h3>
-  <ul><li>“It sounds like that experience was disappointing.”</li><li>“You seem to be carrying several concerns at once.”</li><li>“I can hear how important this is to you.”</li></ul>
-  <p>Avoid minimizing statements such as “It could be worse,” comparisons such as “I had the same thing happen,” or unsupported reassurance such as “Everything will work out.” These may unintentionally shift attention away from the speaker.</p>
-  <div class="scenario"><div class="scenario-person"><div class="avatar">🙂</div><div><strong>Fictional scenario: Taylor</strong><div class="muted small">A college student discussing a difficult group project</div></div></div><p class="quote">“I feel ignored by my group. I keep sharing ideas, but no one seems to take them seriously.”</p></div>
-  <div class="activity" data-activity="f2"><div class="activity-head"><span class="activity-label">Formative assessment 2 of 4</span><span class="tag">Apply the skill</span></div>
-    <p class="question">Which response most clearly communicates empathy?</p>
-    <div class="choices">
-      <button class="choice" data-correct="false" data-feedback="This offers a solution before acknowledging Taylor's experience."><span class="letter">A</span><span>“You need to speak louder so they listen.”</span></button>
-      <button class="choice" data-correct="true" data-feedback="Correct. It acknowledges the emotional impact without assuming more than Taylor has shared."><span class="letter">B</span><span>“That sounds discouraging, especially when you are making an effort to contribute.”</span></button>
-      <button class="choice" data-correct="false" data-feedback="This minimizes the concern and suggests Taylor should not feel the way they do."><span class="letter">C</span><span>“Do not take it personally. Group projects are always difficult.”</span></button>
-    </div><div class="feedback" aria-live="polite"></div>
-  </div>
-  <div class="callout"><strong>Reflection:</strong> Empathy is not the same as sympathy, agreement, or giving advice. It is an effort to understand and acknowledge the other person's perspective.</div>
-  <div class="footer-nav"><button class="btn secondary" data-prev="listening">← Active listening</button><button class="btn" data-next="questions">Continue to open-ended questions →</button></div>
+<!-- ================================= -->
+<!-- SECTION 1: ACTIVE LISTENING       -->
+<!-- ================================= -->
+
+<section class="section" id="section1">
+
+    <div class="eyebrow">
+        Lesson 1 • Suggested Time: 10 Minutes
+    </div>
+
+    <h2>Active Listening</h2>
+
+    <p>
+        Active listening involves giving focused attention
+        to another person and making an effort to understand
+        their message before responding.
+    </p>
+
+    <p>
+        Rather than preparing an immediate response,
+        an active listener concentrates on the speaker's
+        words, feelings, and intended meaning.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="skill-icon">👂</div>
+            <h3>Attend</h3>
+            <p>
+                Reduce distractions and give the speaker
+                your attention.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="skill-icon">🪞</div>
+            <h3>Reflect</h3>
+            <p>
+                Restate the speaker's message to confirm
+                your understanding.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="skill-icon">⏸️</div>
+            <h3>Allow Space</h3>
+            <p>
+                Give the speaker time to finish without
+                unnecessary interruptions.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="skill-icon">🔎</div>
+            <h3>Clarify</h3>
+            <p>
+                Ask respectful questions instead of
+                making assumptions.
+            </p>
+        </div>
+
+    </div>
+
+    <h3>Example of Active Listening</h3>
+
+    <div class="scenario">
+
+        <strong>Fictional Scenario: Jordan</strong>
+
+        <p class="quote">
+            "I have been struggling to keep up with
+            my classes and responsibilities."
+        </p>
+
+        <p>
+            An active listening response might be:
+        </p>
+
+        <p>
+            "It sounds like you have several responsibilities
+            competing for your attention."
+        </p>
+
+    </div>
+
+    <div class="activity" data-activity="f1">
+
+        <div class="activity-label">
+            Formative Assessment 1 of 4
+        </div>
+
+        <h3>Which response demonstrates active listening?</h3>
+
+        <button class="choice"
+            onclick="checkAnswer(this, false,
+            'Giving immediate advice may prevent you from understanding the speaker.')">
+            A. You should create a better schedule.
+        </button>
+
+        <button class="choice"
+            onclick="checkAnswer(this, true,
+            'This response reflects the speaker’s experience and demonstrates understanding.')">
+            B. It sounds like you are feeling overwhelmed
+            by everything you need to manage.
+        </button>
+
+        <button class="choice"
+            onclick="checkAnswer(this, false,
+            'Comparing experiences shifts attention away from the speaker.')">
+            C. Everyone has responsibilities.
+        </button>
+
+        <div class="feedback" aria-live="polite"></div>
+
+    </div>
+
+    <div class="callout">
+        <strong>Practice Activity:</strong>
+        Spend three minutes developing an active listening
+        response to this statement:
+        "I am excited about my new opportunity, but
+        I am nervous about failing."
+        Explain which feeling and main idea your response reflects.
+    </div>
+
+    <div class="navigation">
+
+        <button class="button secondary"
+            onclick="showSection(0)">
+            ← Welcome
+        </button>
+
+        <button class="button"
+            onclick="showSection(2)">
+            Continue to Empathy →
+        </button>
+
+    </div>
+
 </section>
 
-<section class="section" id="questions">
-  <div class="eyebrow">Lesson 3 · Suggested time: 10 minutes</div><h2>Asking open-ended questions</h2>
-  <p>Open-ended questions invite a person to describe experiences, thoughts, or feelings in their own words. They often begin with “what,” “how,” or “could you tell me more about.” These questions can encourage elaboration and help avoid assumptions.</p>
-  <div class="grid2">
-    <div class="card"><h3>Open-ended</h3><p>“What has been the most challenging part of this week for you?”</p><span class="tag">Invites explanation</span></div>
-    <div class="card"><h3>Closed-ended</h3><p>“Was this week difficult?”</p><span class="tag">Often answered briefly</span></div>
-  </div>
-  <h3>Use questions thoughtfully</h3><p>Ask one question at a time, use neutral wording, and allow the person to choose how much to share. Avoid leading questions that suggest the answer you expect, such as “You were angry because they ignored you, right?”</p>
-  <div class="callout"><strong>Try this:</strong> Instead of “Did you have a bad day?” consider “What was today like for you?” The second question gives the speaker more room to describe the experience.</div>
-  <div class="activity" data-activity="f3"><div class="activity-head"><span class="activity-label">Formative assessment 3 of 4</span><span class="tag">Choose a question</span></div>
-    <p class="question">A person says, “I have been having a hard time balancing school and work.” Which question is the most open-ended and neutral?</p>
-    <div class="choices">
-      <button class="choice" data-correct="false" data-feedback="This is a yes-or-no question and does not invite much elaboration."><span class="letter">A</span><span>“Are you too busy?”</span></button>
-      <button class="choice" data-correct="true" data-feedback="Correct. It invites the person to describe their experience in their own words without suggesting an answer."><span class="letter">B</span><span>“What has balancing school and work been like for you?”</span></button>
-      <button class="choice" data-correct="false" data-feedback="This is leading because it suggests a particular explanation."><span class="letter">C</span><span>“Is work the reason you are falling behind in school?”</span></button>
-    </div><div class="feedback" aria-live="polite"></div>
-  </div>
-  <div class="footer-nav"><button class="btn secondary" data-prev="empathy">← Demonstrating empathy</button><button class="btn" data-next="support">Continue to supportive responses →</button></div>
+<!-- ================================= -->
+<!-- SECTION 2: EMPATHY                -->
+<!-- ================================= -->
+
+<section class="section" id="section2">
+
+    <div class="eyebrow">
+        Lesson 2 • Suggested Time: 10 Minutes
+    </div>
+
+    <h2>Demonstrating Empathy</h2>
+
+    <p>
+        Empathy involves making an effort to understand
+        another person's perspective and acknowledge
+        the emotions they communicate.
+    </p>
+
+    <p>
+        Empathy does not require agreeing with every
+        statement or experiencing the same situation.
+        It communicates that another person's feelings
+        and experiences are being taken seriously.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="skill-icon">💬</div>
+            <h3>Acknowledge Feelings</h3>
+            <p>
+                Recognize emotions using respectful language.
+            </p>
+            <p>
+                Example: "That sounds frustrating."
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="skill-icon">🌱</div>
+            <h3>Remain Curious</h3>
+            <p>
+                Invite the person to explain their
+                experience without making assumptions.
+            </p>
+        </div>
+
+    </div>
+
+    <h3>Examples of Empathic Responses</h3>
+
+    <ul>
+        <li>"It sounds like that experience was disappointing."</li>
+        <li>"You seem to be managing several concerns at once."</li>
+        <li>"I can hear how important this is to you."</li>
+    </ul>
+
+    <div class="callout warning">
+        Avoid minimizing feelings by saying things such as
+        "It could be worse" or "You should not feel that way."
+    </div>
+
+    <div class="scenario">
+
+        <strong>Fictional Scenario: Taylor</strong>
+
+        <p class="quote">
+            "I feel ignored by my group. I keep sharing
+            ideas, but nobody takes them seriously."
+        </p>
+
+    </div>
+
+    <div class="activity" data-activity="f2">
+
+        <div class="activity-label">
+            Formative Assessment 2 of 4
+        </div>
+
+        <h3>Which response best demonstrates empathy?</h3>
+
+        <button class="choice"
+            onclick="checkAnswer(this, false,
+            'This response provides advice before acknowledging Taylor’s feelings.')">
+            A. You need to speak louder.
+        </button>
+
+        <button class="choice"
+            onclick="checkAnswer(this, true,
+            'This response acknowledges Taylor’s feelings without judgment.')">
+            B. That sounds discouraging, especially when
+            you are making an effort to contribute.
+        </button>
+
+        <button class="choice"
+            onclick="checkAnswer(this, false,
+            'This response minimizes the speaker’s concern.')">
+            C. Do not take it personally.
+        </button>
+
+        <div class="feedback" aria-live="polite"></div>
+
+    </div>
+
+    <div class="callout">
+        <strong>Practice Activity:</strong>
+        Spend three minutes writing two empathic responses
+        to a fictional student who is disappointed
+        about receiving a low grade. Compare how each
+        response acknowledges the student's feelings.
+    </div>
+
+    <div class="navigation">
+
+        <button class="button secondary"
+            onclick="showSection(1)">
+            ← Active Listening
+        </button>
+
+        <button class="button"
+            onclick="showSection(3)">
+            Continue to Open-Ended Questions →
+        </button>
+
+    </div>
+
 </section>
 
-<section class="section" id="support">
-  <div class="eyebrow">Lesson 4 · Suggested time: 10 minutes</div><h2>Providing appropriate supportive responses</h2>
-  <p>A supportive response acknowledges what a person has shared while respecting their autonomy and perspective. Support does not mean taking control, making promises, diagnosing, or deciding what another person should do. It can include validation, a neutral invitation to continue, or asking what kind of support the person would find useful.</p>
-  <div class="grid2">
-    <div class="card"><div class="skill-icon">🤝</div><h3>Validate respectfully</h3><p>“It makes sense that this has taken a lot of energy.”</p></div>
-    <div class="card"><div class="skill-icon">🧭</div><h3>Respect choice</h3><p>“Would it be helpful to talk through what options you have?”</p></div>
-  </div>
-  <h3>Supportive versus unhelpful responses</h3>
-  <p><strong>Supportive:</strong> “What would feel most helpful to focus on right now?”</p>
-  <p><strong>Less helpful:</strong> “Here is exactly what you need to do.”</p>
-  <p>The supportive response gives the other person a voice in the conversation. The less helpful response assumes the speaker wants advice and removes their opportunity to identify their own priorities.</p>
-  <div class="activity" data-activity="f4"><div class="activity-head"><span class="activity-label">Formative assessment 4 of 4</span><span class="tag">Select a response</span></div>
-    <p class="question">Morgan says, “I am not sure what to do next, and I feel overwhelmed.” Which response is most supportive?</p>
-    <div class="choices">
-      <button class="choice" data-correct="false" data-feedback="This takes control of the decision and assumes the best next step."><span class="letter">A</span><span>“You should quit one of your activities immediately.”</span></button>
-      <button class="choice" data-correct="false" data-feedback="This dismisses the concern rather than acknowledging it."><span class="letter">B</span><span>“You are worrying too much. It will work out.”</span></button>
-      <button class="choice" data-correct="true" data-feedback="Correct. It acknowledges the uncertainty and invites Morgan to identify what support would be useful."><span class="letter">C</span><span>“It sounds like a lot to sort through. What would be most helpful to focus on first?”</span></button>
-    </div><div class="feedback" aria-live="polite"></div>
-  </div>
-  <div class="footer-nav"><button class="btn secondary" data-prev="questions">← Open-ended questions</button><button class="btn" data-next="integrated">Continue to branching practice →</button></div>
+<!-- ================================= -->
+<!-- SECTION 3: OPEN-ENDED QUESTIONS   -->
+<!-- ================================= -->
+
+<section class="section" id="section3">
+
+    <div class="eyebrow">
+        Lesson 3 • Suggested Time: 10 Minutes
+    </div>
+
+    <h2>Asking Open-Ended Questions</h2>
+
+    <p>
+        Open-ended questions encourage individuals to
+        describe their thoughts, feelings, and experiences
+        in their own words.
+    </p>
+
+    <p>
+        These questions often begin with "what,"
+        "how," or "could you tell me more about."
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="skill-icon">💭</div>
+            <h3>Open-Ended Questions</h3>
+            <p>
+                "What has been the most challenging
+                part of your week?"
+            </p>
+            <p>Encourages explanation and reflection.</p>
+        </div>
+
+        <div class="card">
+            <div class="skill-icon">❓</div>
+            <h3>Closed-Ended Questions</h3>
+            <p>
+                "Was your week difficult?"
+            </p>
+            <p>Usually produces a brief answer.</p>
+        </div>
+
+    </div>
+
+    <h3>Effective Questioning Strategies</h3>
+
+    <ul>
+        <li>Ask one question at a time.</li>
+        <li>Use neutral and respectful language.</li>
+        <li>Avoid suggesting a preferred answer.</li>
+        <li>Allow the speaker time to respond.</li>
+        <li>Respect the speaker's choice about what to share.</li>
+    </ul>
+
+    <div class="scenario">
+
+        <strong>Fictional Scenario</strong>
+
+        <p class="quote">
+            "I have been having a difficult time
+            balancing school and work."
+        </p>
+
+    </div>
+
+    <div class="activity" data-activity="f3">
+
+        <div class="activity-label">
+            Formative Assessment 3 of 4
+        </div>
+
+        <h3>Which question is open-ended and neutral?</h3>
+
+        <button class="choice"
+            onclick="checkAnswer(this, false,
+            'This question can be answered with yes or no.')">
+            A. Are you too busy?
+        </button>
+
+        <button class="choice"
+            onclick="checkAnswer(this, true,
+            'This question encourages the speaker to explain their experience.')">
+            B. What has balancing school and work
+            been like for you?
+        </button>
+
+        <button class="choice"
+            onclick="checkAnswer(this, false,
+            'This question suggests an explanation before the speaker provides one.')">
+            C. Is work the reason you are falling behind?
+        </button>
+
+        <div class="feedback" aria-live="polite"></div>
+
+    </div>
+
+    <div class="callout">
+        <strong>Practice Activity:</strong>
+        Spend three minutes converting the following
+        closed-ended questions into open-ended questions:
+
+        <ol>
+            <li>Are you stressed?</li>
+            <li>Did you enjoy your class?</li>
+            <li>Are you worried about your future?</li>
+        </ol>
+
+        Review whether your new questions invite
+        explanation without suggesting an answer.
+    </div>
+
+    <div class="navigation">
+
+        <button class="button secondary"
+            onclick="showSection(2)">
+            ← Demonstrating Empathy
+        </button>
+
+        <button class="button"
+            onclick="showSection(4)">
+            Continue to Supportive Responses →
+        </button>
+
+    </div>
+
 </section>
+
+<!-- ================================= -->
+<!-- SECTION 4: SUPPORTIVE RESPONSES   -->
+<!-- ================================= -->
+
+<section class="section" id="section4">
+
+    <div class="eyebrow">
+        Lesson 4 • Suggested Time: 10 Minutes
+    </div>
+
+    <h2>Providing Supportive Responses</h2>
+
+    <p>
+        Supportive communication acknowledges another
+        person's concerns while respecting their
+        independence and ability to make decisions.
+    </p>
+
+    <p>
+        Providing support does not mean solving every
+        problem, making promises, or deciding what
+        another person should do.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="skill-icon">🤝</div>
+            <h3>Validate Respectfully</h3>
+            <p>
+                "It makes sense that this situation
+                has taken a lot of energy."
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="skill-icon">🧭</div>
+            <h3>Respect Autonomy</h3>
+            <p>
+                "Would it be helpful to explore
+                your options together?"
+            </p>
+        </div>
+
+    </div>
+
+    <h3>Supportive vs. Unhelpful Responses</h3>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Supportive</h3>
+            <p>
+                "What would feel most helpful
+                to focus on right now?"
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Unhelpful</h3>
+            <p>
+                "Here is exactly what you need to do."
+            </p>
+        </div>
+
+    </div>
+
+    <div class="scenario">
+
+        <strong>Fictional Scenario: Morgan</strong>
+
+        <p class="quote">
+            "I am not sure what to do next,
+            and I feel overwhelmed."
+        </p>
+
+    </div>
+
+    <div class="activity" data-activity="f4">
+
+        <div class="activity-label">
+            Formative Assessment 4 of 4
+        </div>
+
+        <h3>Which response is most supportive?</h3>
+
+        <button class="choice"
+            onclick="checkAnswer(this, false,
+            'This response takes control of the speaker’s decision.')">
+            A. You should quit one of your activities.
+        </button>
+
+        <button class="choice"
+            onclick="checkAnswer(this, false,
+            'This response dismisses the speaker’s concern.')">
+            B. You are worrying too much.
+        </button>
+
+        <button class="choice"
+            onclick="checkAnswer(this, true,
+            'This response acknowledges the concern and respects the speaker’s choices.')">
+            C. It sounds like a lot to sort through.
+            What would be most helpful to focus on first?
+        </button>
+
+        <div class="feedback" aria-live="polite"></div>
+
+    </div>
+
+    <div class="callout">
+        <strong>Practice Activity:</strong>
+        Spend three minutes developing a supportive response
+        to a fictional student who is uncertain about
+        their career plans. Explain how your response
+        respects the student's ability to make decisions.
+    </div>
+
+    <div class="callout warning">
+        <strong>Professional Boundaries:</strong>
+        Introductory supportive communication does not
+        replace professional assessment, crisis response,
+        or supervised counseling practice.
+    </div>
+
+    <div class="navigation">
+
+        <button class="button secondary"
+            onclick="showSection(3)">
+            ← Open-Ended Questions
+        </button>
+
+        <button class="button"
+            onclick="showSection(5)">
+            Continue to Branching Practice →
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ================================= -->
+<!-- SECTION 5: BRANCHING PRACTICE     -->
+<!-- ================================= -->
+
+<section class="section" id="section5">
+
+    <div class="eyebrow">
+        Integrated Practice • Suggested Time: 10 Minutes
+    </div>
+
+    <h2>Branching Counseling Practice</h2>
+
+    <p>
+        Apply active listening, empathy, open-ended
+        questioning, and supportive communication
+        in the following fictional scenario.
+    </p>
+
+    <p>
+        Your choices will influence how the conversation
+        develops. Review the feedback and try different
+        responses to explore their effects.
+    </p>
+
+    <div class="scenario">
+
+        <strong>Fictional Scenario: Alex</strong>
+
+        <p class="quote">
+            "I did not get the internship I applied for.
+            I worked hard on the application, and now
+            I am questioning whether I am good enough."
+        </p>
+
+    </div>
+
+    <!-- Decision 1 -->
+
+    <div class="activity" data-activity="branch1">
+
+        <div class="activity-label">Decision 1</div>
+
+        <h3>How would you begin the conversation?</h3>
+
+        <button class="choice"
+            onclick="branchAnswer(this, true,
+            'You acknowledged Alex’s effort and disappointment.',
+            'Thank you for listening. I just do not know what I could have done differently.',
+            2)">
+            A. You put a lot of effort into this,
+            and not getting selected sounds disappointing.
+        </button>
+
+        <button class="choice"
+            onclick="branchAnswer(this, false,
+            'This response offers reassurance without acknowledging Alex’s feelings.',
+            'I hope so, but I still feel disappointed about what happened.',
+            2)">
+            B. Do not worry. You will definitely get
+            the next internship.
+        </button>
+
+        <button class="choice"
+            onclick="branchAnswer(this, false,
+            'This response provides advice before understanding the situation.',
+            'I know I could apply again, but I am still trying to understand what happened.',
+            2)">
+            C. You should apply to ten more internships.
+        </button>
+
+        <div class="feedback" aria-live="polite"></div>
+
+    </div>
+
+    <!-- Decision 2 -->
+
+    <div id="branch2" hidden>
+
+        <div class="scenario">
+            <strong>Alex responds:</strong>
+            <p class="quote" id="branchResponse2"></p>
+        </div>
+
+        <div class="activity" data-activity="branch2">
+
+            <div class="activity-label">Decision 2</div>
+
+            <h3>Which follow-up question would you ask?</h3>
+
+            <button class="choice"
+                onclick="branchAnswer(this, false,
+                'This closed question may limit the speaker’s response.',
+                'I thought I prepared enough, but I am not sure anymore.',
+                3)">
+                A. Did you prepare enough?
+            </button>
+
+            <button class="choice"
+                onclick="branchAnswer(this, true,
+                'This open-ended question encourages reflection without blame.',
+                'I have been thinking about my interview. I want to explore my options, but I am not ready to decide.',
+                3)">
+                B. What parts of the application process
+                have you been thinking about?
+            </button>
+
+            <button class="choice"
+                onclick="branchAnswer(this, false,
+                'This response makes an assumption about what Alex needs.',
+                'Maybe, but I would rather talk through my options before changing anything.',
+                3)">
+                C. You probably need to change your resume.
+            </button>
+
+            <div class="feedback" aria-live="polite"></div>
+
+        </div>
+
+    </div>
+
+    <!-- Decision 3 -->
+
+    <div id="branch3" hidden>
+
+        <div class="scenario">
+            <strong>Alex responds:</strong>
+            <p class="quote" id="branchResponse3"></p>
+        </div>
+
+        <div class="activity" data-activity="branch3">
+
+            <div class="activity-label">Decision 3</div>
+
+            <h3>How would you support Alex's next steps?</h3>
+
+            <button class="choice"
+                onclick="branchAnswer(this, false,
+                'This response pressures Alex into making a decision.',
+                'I feel pressured to decide before I am ready.',
+                4)">
+                A. You need to decide today so you can move on.
+            </button>
+
+            <button class="choice"
+                onclick="branchAnswer(this, false,
+                'This response closes the conversation.',
+                'I was hoping we could talk through my concerns.',
+                4)">
+                B. There is no point discussing it until
+                you make a decision.
+            </button>
+
+            <button class="choice"
+                onclick="branchAnswer(this, true,
+                'This response respects Alex’s autonomy and encourages exploration.',
+                'That would be helpful. I would like to talk through my interview experience first.',
+                4)">
+                C. We can take time to explore your options.
+                Which possibility would you like to discuss first?
+            </button>
+
+            <div class="feedback" aria-live="polite"></div>
+
+        </div>
+
+    </div>
+
+    <div id="branch4" hidden>
+
+        <div class="scenario">
+            <strong>Conversation Outcome</strong>
+            <p class="quote" id="branchResponse4"></p>
+        </div>
+
+        <div class="callout">
+
+            <strong>Scenario Complete</strong>
+
+            <p>
+                Effective communication combines active
+                listening, empathy, open-ended questions,
+                and respect for another person's autonomy.
+            </p>
+
+            <p>
+                Spend three minutes comparing the different
+                conversation outcomes. Consider how your
+                responses influenced Alex's willingness
+                to continue the conversation.
+            </p>
+
+        </div>
+
+        <button class="button secondary"
+            onclick="resetBranch()">
+            Restart Scenario
+        </button>
+
+    </div>
+
+    <div class="navigation">
+
+        <button class="button secondary"
+            onclick="showSection(4)">
+            ← Supportive Responses
+        </button>
+
+        <button class="button"
+            onclick="showSection(6)">
+            Start Final Assessment →
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ================================= -->
+<!-- SECTION 6: FINAL ASSESSMENT       -->
+<!-- ================================= -->
+
+<section class="section" id="section6">
+
+    <div class="eyebrow">
+        Summative Assessment • Suggested Time: 10–15 Minutes
+    </div>
+
+    <h2>Final Knowledge and Application Assessment</h2>
+
+    <p>
+        Complete all eight questions to demonstrate
+        your understanding of foundational counseling
+        communication skills.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>8 Questions</h3>
+            <p>Each question is worth one point.</p>
+        </div>
+
+        <div class="card">
+            <h3>75% Benchmark</h3>
+            <p>Answer at least six questions correctly.</p>
+        </div>
+
+    </div>
+
+    <div id="quiz"></div>
+
+    <button class="button" id="submitButton"
+        onclick="submitQuiz()">
+        Submit Assessment
+    </button>
+
+    <button class="button secondary"
+        id="retryButton"
+        onclick="resetQuiz()" hidden>
+        Retake Assessment
+    </button>
+
+    <div id="quizResult" aria-live="polite" hidden></div>
+
+    <div class="navigation">
+
+        <button class="button secondary"
+            onclick="showSection(5)">
+            ← Branching Practice
+        </button>
+
+        <button class="button"
+            onclick="showSection(7)">
+            Continue to Reflection →
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ================================= -->
+<!-- SECTION 7: REFLECTION             -->
+<!-- ================================= -->
+
+<section class="section" id="section7">
+
+    <div class="eyebrow">
+        Wrap-Up • Suggested Time: 5 Minutes
+    </div>
+
+    <h2>Reflection & Completion</h2>
+
+    <p>
+        Congratulations on reaching the final section.
+        Take a few minutes to reflect on the communication
+        skills introduced throughout this module.
+    </p>
+
+    <h3>Reflection Question 1</h3>
+
+    <p>
+        Which counseling communication skill do you
+        understand best, and why?
+    </p>
+
+    <textarea id="reflection1"
+        aria-label="Reflection question one"
+        placeholder="Enter your response here..."></textarea>
+
+    <h3>Reflection Question 2</h3>
+
+    <p>
+        Which communication skill would you like
+        to practice further?
+    </p>
+
+    <textarea id="reflection2"
+        aria-label="Reflection question two"
+        placeholder="Enter your response here..."></textarea>
+
+    <h3>Reflection Question 3</h3>
+
+    <p>
+        How did the interactive scenarios and immediate
+        feedback influence your understanding?
+    </p>
+
+    <textarea id="reflection3"
+        aria-label="Reflection question three"
+        placeholder="Enter your response here..."></textarea>
+
+    <div class="callout">
+
+        <h3>Privacy Notice</h3>
+
+        <p>
+            Your assessment answers and reflection responses
+            are not transmitted to a server. They remain
+            in the current browser session.
+            Do not include names, confidential information,
+            or personal counseling experiences.
+        </p>
+
+    </div>
+
+    <button class="button"
+        onclick="completeModule()">
+        Complete Module
+    </button>
+
+    <div id="completionResult"
+         class="callout"
+         aria-live="polite" hidden>
+    </div>
+
+    <h3>Completion Summary</h3>
+
+    <div class="card">
+
+        <p id="summaryLessons">
+            Lessons explored: 0 of 4
+        </p>
+
+        <p id="summaryActivities">
+            Formative assessments attempted: 0 of 4
+        </p>
+
+        <p id="summaryBranch">
+            Scenario decisions attempted: 0 of 3
+        </p>
+
+        <p id="summaryScore">
+            Final assessment: Not completed
+        </p>
+
+        <p id="summaryReflection">
+            Reflection: Not completed
+        </p>
+
+    </div>
+
+    <br>
+
+    <button class="button secondary"
+        onclick="updateSummary(); window.print()">
+        Print Completion Summary
+    </button>
+
+    <div class="navigation">
+
+        <button class="button secondary"
+            onclick="showSection(6)">
+            ← Final Assessment
+        </button>
+
+        <button class="button"
+            onclick="showSection(0)">
+            Return to Welcome
+        </button>
+
+    </div>
+
+</section>
+
+</main>
+
+</div>
+
+<footer>
+    Foundations of Counseling Communication |
+    D301 E-Learning Module
+    <br>
+    Designed by Nahian Sarwar
+    <br>
+    For introductory educational purposes only.
+</footer>
+
+<!-- ================================= -->
+<!-- JAVASCRIPT FUNCTIONALITY          -->
+<!-- ================================= -->
+
+<script>
+
+// LEARNING PATHWAY NAVIGATION
+
+const visited = new Set([0]);
+const activityResults = {};
+let finalScore = null;
+
+function showSection(number) {
+
+    document.querySelectorAll(".section")
+        .forEach(section => {
+            section.classList.remove("active");
+        });
+
+    document.querySelectorAll(".nav-button")
+        .forEach(button => {
+            button.classList.remove("active");
+            button.removeAttribute("aria-current");
+        });
+
+    document.getElementById("section" + number)
+        .classList.add("active");
+
+    const activeButton =
+        document.querySelectorAll(".nav-button")[number];
+
+    activeButton.classList.add("active");
+    activeButton.setAttribute("aria-current", "page");
+
+    visited.add(number);
+
+    updateProgress();
+    updateSummary();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// PROGRESS BAR
+
+function updateProgress() {
+
+    const progress = Math.round(
+        visited.size / 8 * 100
+    );
+
+    document.getElementById("progressBar")
+        .style.width = progress + "%";
+
+    document.getElementById("progressText")
+        .textContent = progress + "% explored";
+
+}
+
+
+// FORMATIVE ASSESSMENT FEEDBACK
+
+function checkAnswer(button, correct, explanation) {
+
+    const activity = button.closest(".activity");
+
+    activity.querySelectorAll(".choice")
+        .forEach(choice => {
+            choice.classList.remove("selected");
+            choice.setAttribute("aria-pressed", "false");
+        });
+
+    button.classList.add("selected");
+    button.setAttribute("aria-pressed", "true");
+
+    const feedback = activity.querySelector(".feedback");
+
+    if (correct) {
+
+        feedback.className = "feedback correct";
+        feedback.textContent =
+            "Correct! " + explanation;
+
+    } else {
+
+        feedback.className = "feedback incorrect";
+        feedback.textContent =
+            "Review your answer. " + explanation;
+
+    }
+
+    activityResults[activity.dataset.activity] = correct;
+
+    updateSummary();
+
+}
+
+
+// BRANCHING SCENARIO
+
+function branchAnswer(
+    button,
+    correct,
+    explanation,
+    response,
+    next
+) {
+
+    checkAnswer(button, correct, explanation);
+
+    // Reset later decisions when an earlier choice changes.
+
+    for (let i = next; i <= 4; i++) {
+
+        const block = document.getElementById("branch" + i);
+
+        block.hidden = true;
+
+        block.querySelectorAll(".choice")
+            .forEach(choice => {
+                choice.classList.remove("selected");
+                choice.setAttribute("aria-pressed", "false");
+            });
+
+        block.querySelectorAll(".feedback")
+            .forEach(feedback => {
+                feedback.className = "feedback";
+                feedback.textContent = "";
+            });
+
+        delete activityResults["branch" + i];
+
+    }
+
+    document.getElementById("branchResponse" + next)
+        .textContent = response;
+
+    document.getElementById("branch" + next)
+        .hidden = false;
+
+    updateSummary();
+
+}
+
+function resetBranch() {
+
+    document.querySelectorAll("#section5 .choice")
+        .forEach(choice => {
+            choice.classList.remove("selected");
+            choice.setAttribute("aria-pressed", "false");
+        });
+
+    document.querySelectorAll("#section5 .feedback")
+        .forEach(feedback => {
+            feedback.className = "feedback";
+            feedback.textContent = "";
+        });
+
+    for (let i = 2; i <= 4; i++) {
+        document.getElementById("branch" + i)
+            .hidden = true;
+    }
+
+    delete activityResults.branch1;
+    delete activityResults.branch2;
+    delete activityResults.branch3;
+
+    updateSummary();
+
+    showSection(5);
+
+}
+
+
+// FINAL ASSESSMENT QUESTIONS
+
+const questions = [
+
+    {
+        question:
+            "Which behavior demonstrates active listening?",
+
+        options: [
+            "Interrupting to offer advice",
+            "Reflecting the speaker’s message",
+            "Changing the subject"
+        ],
+
+        correct: 1,
+
+        explanation:
+            "Active listening involves understanding and reflecting the speaker’s message."
+    },
+
+    {
+        question:
+            "Which response best demonstrates empathy?",
+
+        options: [
+            "That sounds disappointing after all your effort.",
+            "It could have been worse.",
+            "You should not feel disappointed."
+        ],
+
+        correct: 0,
+
+        explanation:
+            "Empathy acknowledges another person’s feelings without judgment."
+    },
+
+    {
+        question:
+            "Which question is open-ended?",
+
+        options: [
+            "Are you worried?",
+            "Did you enjoy your class?",
+            "What has your experience been like?"
+        ],
+
+        correct: 2,
+
+        explanation:
+            "Open-ended questions encourage explanation and reflection."
+    },
+
+    {
+        question:
+            "Which question uses neutral language?",
+
+        options: [
+            "Why did you make that mistake?",
+            "What was happening for you at that moment?",
+            "You were nervous, right?"
+        ],
+
+        correct: 1,
+
+        explanation:
+            "Neutral questions avoid blame and assumptions."
+    },
+
+    {
+        question:
+            "A supportive response should generally:",
+
+        options: [
+            "Make decisions for the speaker",
+            "Promise that everything will work out",
+            "Acknowledge concerns and respect the speaker’s choices"
+        ],
+
+        correct: 2,
+
+        explanation:
+            "Supportive communication respects the individual’s autonomy."
+    },
+
+    {
+        question:
+            "Which response is least helpful?",
+
+        options: [
+            "Would you like to tell me more?",
+            "You should not feel that way.",
+            "It sounds like this has been difficult."
+        ],
+
+        correct: 1,
+
+        explanation:
+            "Telling someone how they should feel dismisses their experience."
+    },
+
+    {
+        question:
+            "Which response combines active listening and an open-ended question?",
+
+        options: [
+            "You sound frustrated. What has been the hardest part?",
+            "Calm down and make a plan.",
+            "Is everything okay?"
+        ],
+
+        correct: 0,
+
+        explanation:
+            "This response reflects an emotion and encourages further explanation."
+    },
+
+    {
+        question:
+            "What is the appropriate purpose of this introductory module?",
+
+        options: [
+            "To qualify learners as professional counselors",
+            "To replace supervised professional training",
+            "To develop foundational communication skills through educational practice"
+        ],
+
+        correct: 2,
+
+        explanation:
+            "The module provides introductory educational practice rather than professional qualification."
+    }
+
+];
+
+
+// GENERATE FINAL ASSESSMENT
+
+function createQuiz() {
+
+    const quiz = document.getElementById("quiz");
+
+    quiz.innerHTML = "";
+
+    questions.forEach((question, index) => {
+
+        const container = document.createElement("fieldset");
+
+        container.className = "quiz-question";
+
+        const legend = document.createElement("legend");
+
+        legend.textContent =
+            (index + 1) + ". " + question.question;
+
+        container.appendChild(legend);
+
+        question.options.forEach((option, optionIndex) => {
+
+            const label = document.createElement("label");
+
+            const input = document.createElement("input");
+
+            input.type = "radio";
+            input.name = "question" + index;
+            input.value = optionIndex;
+
+            label.appendChild(input);
+
+            label.appendChild(
+                document.createTextNode(" " + option)
+            );
+
+            container.appendChild(label);
+
+        });
+
+        const feedback = document.createElement("div");
+
+        feedback.className = "feedback";
+        feedback.id = "quizFeedback" + index;
+        feedback.setAttribute("aria-live", "polite");
+
+        container.appendChild(feedback);
+
+        quiz.appendChild(container);
+
+    });
+
+}
+
+
+// SUBMIT FINAL ASSESSMENT
+
+function submitQuiz() {
+
+    let score = 0;
+
+    const answers = questions.map((question, index) => {
+
+        return document.querySelector(
+            'input[name="question' + index + '"]:checked'
+        );
+
+    });
+
+    if (answers.some(answer => answer === null)) {
+
+        alert("Please answer all eight questions.");
+
+        return;
+
+    }
+
+    questions.forEach((question, index) => {
+
+        const correct =
+            Number(answers[index].value) === question.correct;
+
+        const feedback =
+            document.getElementById("quizFeedback" + index);
+
+        if (correct) {
+
+            score++;
+
+            feedback.className = "feedback correct";
+
+            feedback.textContent =
+                "Correct! " + question.explanation;
+
+        } else {
+
+            feedback.className = "feedback incorrect";
+
+            feedback.textContent =
+                "Correct answer: " +
+                question.options[question.correct] +
+                ". " + question.explanation;
+
+        }
+
+    });
+
+    const percentage = Math.round(
+        score / questions.length * 100
+    );
+
+    finalScore = percentage;
+
+    const result = document.getElementById("quizResult");
+
+    result.hidden = false;
+
+    if (percentage >= 75) {
+
+        result.innerHTML =
+            "<h2>Assessment Benchmark Met!</h2>" +
+            "<p>Your score: " + score + " out of 8</p>" +
+            "<h2>" + percentage + "%</h2>" +
+            "<p>You have met the 75% assessment benchmark.</p>";
+
+    } else {
+
+        result.innerHTML =
+            "<h2>Assessment Results</h2>" +
+            "<p>Your score: " + score + " out of 8</p>" +
+            "<h2>" + percentage + "%</h2>" +
+            "<p>Review the lessons and retake the assessment.</p>";
+
+    }
+
+    document.querySelectorAll("#quiz input")
+        .forEach(input => {
+            input.disabled = true;
+        });
+
+    document.getElementById("submitButton")
+        .hidden = true;
+
+    document.getElementById("retryButton")
+        .hidden = false;
+
+    updateSummary();
+
+    result.scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+// RESET FINAL ASSESSMENT
+
+function resetQuiz() {
+
+    finalScore = null;
+
+    createQuiz();
+
+    document.getElementById("quizResult")
+        .hidden = true;
+
+    document.getElementById("submitButton")
+        .hidden = false;
+
+    document.getElementById("retryButton")
+        .hidden = true;
+
+    updateSummary();
+
+    showSection(6);
+
+}
+
+
+// COMPLETION SUMMARY
+
+function getActivityCount(prefix, total) {
+
+    let count = 0;
+
+    for (let i = 1; i <= total; i++) {
+
+        if (
+            Object.prototype.hasOwnProperty.call(
+                activityResults, prefix + i
+            )
+        ) {
+            count++;
+        }
+
+    }
+
+    return count;
+
+}
+
+function reflectionComplete() {
+
+    return [1, 2, 3].every(number => {
+
+        return document.getElementById(
+            "reflection" + number
+        ).value.trim().length > 0;
+
+    });
+
+}
+
+function updateSummary() {
+
+    const lessons = [1, 2, 3, 4]
+        .filter(number => visited.has(number)).length;
+
+    const formativeCount = getActivityCount("f", 4);
+
+    const branchCount = getActivityCount("branch", 3);
+
+    document.getElementById("summaryLessons")
+        .textContent =
+        "Lessons explored: " + lessons + " of 4";
+
+    document.getElementById("summaryActivities")
+        .textContent =
+        "Formative assessments attempted: " +
+        formativeCount + " of 4";
+
+    document.getElementById("summaryBranch")
+        .textContent =
+        "Scenario decisions attempted: " +
+        branchCount + " of 3";
+
+    document.getElementById("summaryScore")
+        .textContent =
+        finalScore === null
+        ? "Final assessment: Not completed"
+        : "Final assessment: " + finalScore + "%";
+
+    document.getElementById("summaryReflection")
+        .textContent =
+        reflectionComplete()
+        ? "Reflection: Completed"
+        : "Reflection: Not completed";
+
+    document.getElementById("completionResult")
+        .hidden = true;
+
+}
+
+
+// COMPLETE MODULE
+
+function completeModule() {
+
+    updateSummary();
+
+    const result =
+        document.getElementById("completionResult");
+
+    result.hidden = false;
+
+    if (getActivityCount("f", 4) < 4) {
+
+        result.textContent =
+            "Please complete all four formative assessments.";
+
+        return;
+
+    }
+
+    if (getActivityCount("branch", 3) < 3) {
+
+        result.textContent =
+            "Please complete all three branching decisions.";
+
+        return;
+
+    }
+
+    if (finalScore === null || finalScore < 75) {
+
+        result.textContent =
+            "Please complete the final assessment with a score of at least 75%.";
+
+        return;
+
+    }
+
+    if (!reflectionComplete()) {
+
+        result.textContent =
+            "Please answer all three reflection questions.";
+
+        return;
+
+    }
+
+    if (visited.size < 8) {
+
+        result.textContent =
+            "Please explore all eight learning pathway sections.";
+
+        return;
+
+    }
+
+    result.innerHTML =
+        "<h2>Congratulations!</h2>" +
+        "<p>You have successfully completed Foundations of Counseling Communication.</p>" +
+        "<p>You may now print your completion summary.</p>";
+
+}
+
+
+// INITIALIZE WEBSITE
+
+createQuiz();
+updateProgress();
+updateSummary();
+
+document.querySelectorAll("#reflection textarea")
+    .forEach(textarea => {
+        textarea.addEventListener("input", updateSummary);
+    });
+
+</script>
+
+</body>
+</html>
